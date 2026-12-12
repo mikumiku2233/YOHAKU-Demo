@@ -97,7 +97,55 @@ h2{font-weight:600;letter-spacing:.06em}.tag{flex:0 0 auto!important;background:
  .panel h2{letter-spacing:0}
  .list td{font-size:13px}
 }
-.preview{text-align:center;background:#f6f6f5;color:#454545;padding:7px 10px;font-size:12px;line-height:1.6}@media(max-width:540px){.preview{font-size:11px}}
+header .demo{border:0;color:#626262;padding:0;font-size:12px}
+header .row{gap:14px}
+.wrap{padding-top:36px}
+nav{gap:4px}
+.identity h1{font:500 33px/1.5 var(--serif);letter-spacing:.08em}
+.identity h1 small{margin-left:10px;font:14px "Yu Gothic",sans-serif}
+.identity p{letter-spacing:.05em;font-size:14px}
+.hero{min-height:285px;background-position:center 68%;margin-bottom:30px}
+.hero:before{background:linear-gradient(90deg,#f9f9f8 0%,#ffffff9c 32%,#ffffff00 78%)}
+.availability{margin:22px 0}
+.schedule{margin-top:0}.schedule strong{margin:0;font-size:15px}.schedule br{display:none}
+.availability .tag+.schedule{margin-top:7px}
+.grid{align-items:start}.grid .panel{padding:0;margin-bottom:30px}
+.grid h2,.panel>h2,.panel>.row h2{font-size:16px;font-weight:500}
+.grid .metric{margin:12px 0}
+.chart{margin-top:10px}.seats{margin-top:20px;gap:6px}.seats i{height:12px;background:#e8e8e5}.seats .used{background:#41413e}
+.stats{margin-bottom:0}
+.stats+.panel{background:none;padding:24px 0}
+.todo{display:flex;align-items:center;gap:4px 22px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.todo button{font-size:13px;min-height:42px;gap:8px}.todo b{background:#f8efe7;color:#86471e;font-weight:500;padding:2px 8px}.todo svg{width:14px}
+.todo+.panel{border:0}
+footer.row{border-top:1px solid var(--line);padding:20px 0;gap:20px;align-items:center}footer.row button{white-space:nowrap;color:#626262}
+main>.panel:last-of-type{margin-bottom:0}
+.notice{display:block;margin:12px 0}
+.panel>.row:has(>button.solid:only-child){justify-content:flex-end}
+@media(max-width:780px){
+ header .row{gap:10px}.wrap{padding-top:18px}
+ .identity h1{font-size:24px}.identity h1 small{font-size:12px;margin-left:6px}
+ .hero{min-height:222px;margin-bottom:22px;padding:22px 6%;background-position:68% 70%}
+ .hero:before{background:linear-gradient(90deg,#fcfcfc 2%,#ffffffb5 44%,#ffffff05)}
+ .identity{width:100%}.identity p{font-size:12px}
+ .schedule{font-size:12px}.schedule strong{font-size:14px}
+ .availability{margin:14px 0 17px}.action{width:auto;min-width:140px}
+ .grid .panel{padding:0;margin-bottom:21px}.grid .panel+.panel{padding-top:20px}
+ .grid .panel .metric{margin:9px 0}.grid .panel .seats{margin:12px 0 8px;gap:5px}.seats i{height:9px}
+ .todo{gap:0 18px;padding:7px 0}.todo button{font-size:12px;gap:5px}
+ footer.row{padding:14px 0}footer small{font-size:11px}
+ .list:has([data-col="操作"]) tr{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;padding:10px 0;gap:4px 10px}
+ .list:has([data-col="操作"]) td[data-col="会員名"]{grid-area:1/1/2/3}
+ .list:has([data-col="操作"]) td[data-col="操作"]{grid-area:1/3;align-self:center}
+ .list:has([data-col="操作"]) td[data-col="滞在時間"]{text-align:right}
+ .list:has([data-col="操作"]) td{font-size:13px}
+ .list:has([data-col="操作"]) button{min-height:40px;font-size:13px}
+ .list:has([data-col="操作"]) td[data-col="会員名"] button{font-size:15px;display:block}
+}
+@media(max-width:369px){.head{flex-direction:row;align-items:center}.head time{font-size:10px}.head h1{font-size:17px}.todo{gap:0 9px}.todo button{gap:3px}.todo b{padding-inline:4px}.list:has([data-col="操作"]) td{font-size:12px}}
+
+
+.grid .panel .seats{gap:6px;margin:24px 0 0}.grid .seats i{height:19px}.grid .row{min-height:27px}.grid .metric{line-height:1.2}nav button{white-space:nowrap}.identity h1{overflow-wrap:anywhere}@media(max-width:780px){.grid .panel .seats{margin:12px 0 0;gap:5px}.grid .seats i{height:10px}.grid .panel .metric{margin:8px 0}.grid .panel{margin-bottom:22px}.grid .panel+.panel{padding-top:19px}}
 </style><body><div id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status"></div><script>
 const DAY=86400000,zone=32400000,day=t=>new Date(t+zone).toISOString().slice(0,10),start=t=>Date.parse(day(t)) -zone,hm=t=>new Date(t+zone).toISOString().slice(11,16)
 const special=t=>[0,6].includes(new Date(t+zone).getUTCDay())||({
@@ -219,7 +267,7 @@ let unanswered=false,query='', filter='all', onlyOver=false,historyDate='',admin
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 const icon=k=>icons[k]||'',btn=(a,b,c='')=>'<button type="button" data-a="'+a+'" class="'+c+'">'+b+'</button>',tag=(s,c='')=>'<span class="tag '+c+'">'+s+'</span>',money=v=>'¥'+v.toLocaleString('ja-JP'),date=s=>s.replaceAll('-','.'),num=id=>'Y'+String(id).padStart(4,'0'),mem=id=>d.members.find(x=>x.id===id),name=id=>esc(mem(id).name),dur=v=>Math.floor(Math.max(0,v)/60)+'時間 '+Math.max(0,v)%60+'分',min=v=>Math.floor(v/60000),title=(i,s)=>'<h2>'+icon(i)+s+'</h2>',panel=s=>'<section class="panel">'+s+'</section>',row=(a,b,c='')=>'<div class="row '+c+'">'+a+b+'</div>',link=(a,b)=>btn(a,b+icon('ChevronRight'),'link'),empty=s=>'<div class="empty">'+s+'</div>',plan=m=>plans[m.plan]+(m.student?'・学割':''),term=m=>m.term===1?'月払い':m.term+'か月定期',today=()=>day(t),dow=v=>'日月火水木金土'[new Date(v+zone).getUTCDay()],label=v=>+day(v).slice(5,7)+'月'+ +day(v).slice(8)+'日（'+dow(v)+'）'
 const table=(heads,rows)=>rows.length?'<div class="list"><table><thead><tr>'+heads.split(' ').map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>'<td data-col="'+heads.split(' ')[i]+'">'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':empty('該当する記録はありません')
-const memberNav=['ホーム','利用履歴','契約情報','お知らせ','お問い合わせ'],staffNav=['概要','会員管理','入退室','入金管理','連絡','清掃','分析']
+const memberNav=['ホーム','利用履歴','契約情報','お知らせ','問い合わせ'],staffNav=['概要','会員管理','入退室','入金管理','連絡','清掃','分析']
 function deadline(l){
  if(l.until<=t)return tag('時間超過','warn')
  if(l.until>start(t)+2*DAY)return '24時間'
@@ -233,68 +281,74 @@ function render(){
  document.title='YOHAKU｜'+(admin?'運営':'会員')+'画面デモ'
  t=Date.now()+offset
  const nav=admin?staffNav:memberNav,ic=admin?['LayoutDashboard','Users','DoorOpen','Wallet','Mail','Brush','ChartColumn']:['House','History','CreditCard','Bell','MessageCircle']
- app.innerHTML='<header><div class="flex"><a href="https://mikumiku2233.github.io/YOHAKU-HP/"><img src="'+logo+'" alt="YOHAKU 公式サイト"></a><span class="branch">加古川校</span><span class="demo">デモ</span></div><div class="row">'+(local?'<div class="tabs">'+btn('member','会員',!admin?'on':'')+btn('admin','運営',admin?'on':'')+'</div>':btn('logout','ログアウト','link'))+btn('go'+(admin?4:3),icon('Bell')+'<span class="sr">'+(admin?'連絡を確認':'お知らせを確認')+'</span>'+(admin&&d.msgs.some(v=>!v.reply)?'<i class="dot"></i>':''),'bell')+'</div></header><div class="preview">架空データの操作デモです。実際の個人情報は入力しないでください。</div><div class="wrap"><aside><small>'+(admin?'Management':'My page')+'</small><nav>'+menu(nav,ic)+'</nav><a href="https://mikumiku2233.github.io/YOHAKU-HP/">'+icon('ArrowUpRight')+'公式サイト</a></aside><main>'+row('<h1>'+(page?nav[page]:admin?'ダッシュボード':'マイページ')+'</h1>','<time><span class="mobile">加古川校</span>'+label(t)+' '+hm(t)+'</time>','head')+(admin?staff():member())+'<div class="foot">体験版のため、架空の情報のみ入力してください。<br>解錠・決済・外部送信は行いません。'+(local?'このブラウザ内に保存されます。':'このPCのサーバーに保存されます。')+'</div>'+row('<a href="https://mikumiku2233.github.io/YOHAKU-HP/" class="link">公式サイトへ ↗</a>',(local||admin)?btn('reset','デモを初期化','link'):'')+'</main></div>'
+ const heading=admin&&page===5?'清掃予定':page?nav[page]:admin?'ダッシュボード':'マイページ'
+ const tabs=local?'<div class="tabs">'+btn('member','会員',!admin?'on':'')+btn('admin','運営',admin?'on':'')+'</div>':btn('logout','ログアウト','link')
+ const top=page||admin?row('<h1>'+heading+'</h1>',admin&&!page?'<time>'+label(t)+'</time>':'','head'):''
+ app.innerHTML='<header><div class="flex"><a href="https://mikumiku2233.github.io/YOHAKU-HP/"><img src="'+logo+'" alt="YOHAKU 公式サイト"></a><span class="branch">加古川校</span></div><div class="row"><span class="demo">デモ</span>'+tabs+'</div></header><div class="wrap"><aside><nav>'+menu(nav,ic)+'</nav></aside><main>'+top+(admin?staff():member())+'<footer class="row"><small>個人情報は入力しないでください。</small>'+((local||admin)?btn('reset','デモを初期化','link'):'')+'</footer></main></div>'
 }
 function seats(){
  let n=d.count??live(d).length
- return panel(row(title('Armchair','ラウンジの空席'),tag(n===30?'満席':n>=24?'混雑中':'空席あり',n>=24?'warn':''))+'<div class="metric"><span class="big">'+(30-n)+'</span> 席　<small>／ 全30席</small></div><div class="seats">'+Array.from({length:30},(_,i)=>'<i class="'+(i<n?'used':'')+'"></i>').join('')+'</div><small>在室 '+n+'人　／　利用率 '+Math.round(n/30*100)+'%　・　入退室記録から推定</small>')
+ return panel(row('<h2>空席</h2>',n>=24?tag(n===30?'満席':'混雑中','warn'):'')+'<div class="metric"><span class="big">'+(30-n)+'</span> 席　<small>／ 30席</small></div><div class="seats" aria-hidden="true">'+Array.from({length:30},(_,i)=>'<i class="'+(i<30-n?'used':'')+'"></i>').join('')+'</div>')
 }
 function minutes(a,b){return d.logs.reduce((s,l)=>s+Math.max(0,Math.min(b,l.out||t)-Math.max(a,l.at)),0)/60000|0}
 function chart(){
  const week=Array.from({length:7},(_,i)=>start(t)-(6-i)*DAY),vs=week.map(a=>minutes(a,a+DAY)),v=minutes(Date.parse(today().slice(0,7)+'-01')-zone,t)
- return panel(row(title('Clock3',admin?'今月の延べ利用時間':'今月の学習時間'),admin?'<small>全会員</small>':page===1?'':link('go1','履歴'))+'<div class="metric"><span class="big">'+Math.floor(v/60)+'</span> 時間　<span class="big">'+v%60+'</span> 分</div><small>直近7日間の利用時間</small><div class="chart">'+vs.map((x,i)=>'<div title="'+dur(x)+'"><b style="height:'+Math.max(x?2:0,Math.round(68*x/Math.max(1,...vs)))+'px"></b><small>'+ (i===6?'今日':dow(week[i]))+'</small></div>').join('')+'</div>')
+ return panel(row('<h2>'+(admin?'今月の延べ利用時間':'今月の学習時間')+'</h2>','')+'<div class="metric"><span class="big">'+Math.floor(v/60)+'</span> 時間　<span class="big">'+v%60+'</span> 分</div><div class="chart" aria-label="直近7日間の利用時間">'+vs.map((x,i)=>'<div title="'+dur(x)+'"><b style="height:'+Math.max(x?2:0,Math.round(68*x/Math.max(1,...vs)))+'px"></b><small>'+ (i===6?'今日':dow(week[i]))+'</small></div>').join('')+'</div>')
 }
-function notes(limit=Infinity){return panel(row(title('Bell','お知らせ'),limit===2?link('go3','すべて見る'):'')+d.notes.slice(0,limit).map((v,i)=>btn('read'+i,'<time>'+date(v.date)+'</time><span>'+esc(v.title)+'</span>'+(admin?'<small>'+(v.id?name(v.id):'全員')+'</small>':'')+icon('ChevronRight'),'line')).join(''))}
+function notes(limit=Infinity){return panel((page===3&&!admin?'':row('<h2>お知らせ</h2>',limit===2&&d.notes.length>2?link('go3','すべて見る'):''))+d.notes.slice(0,limit).map((v,i)=>btn('read'+i,'<time>'+date(v.date)+'</time><span>'+esc(v.title)+'</span>'+(admin?'<small>'+(v.id?name(v.id):'全員')+'</small>':'')+icon('ChevronRight'),'line')).join(''))}
 function passInfo(m){
  const l=current(d,m.id),r=reason(d,m,t)
- if(l)return '<div class="inroom">'+tag('在室中')+'　'+(day(l.at)!==today()?date(day(l.at)).slice(5)+' ':'')+hm(l.at)+' 入室<div>滞在 '+dur(min(t-l.at))+'</div><div>'+(l.until>start(t)+2*DAY?'24時間利用可':'退室期限　'+deadline(l))+'</div></div>'
- if(m.stop||m.end<today())return tag(r,'warn')+'<div class="schedule">契約情報をご確認ください。</div>'
+ if(l)return '<div class="inroom">'+tag('在室中')+'　'+(day(l.at)!==today()?date(day(l.at)).slice(5)+' ':'')+hm(l.at)+' 入室<div>滞在 '+dur(min(t-l.at))+'</div>'+(l.until>start(t)+2*DAY?'':'<div>退室期限　'+deadline(l)+'</div>')+'</div>'
+ if(m.stop||m.end<today())return tag(r,'warn')
  const h=hours(m,t)
- return tag(r||'入室できます',r?'warn':'')+'<div class="schedule">'+(m.plan===2?(h.open?'現在の利用枠':'次の利用枠'):'本日の利用時間')+'<br><strong>'+h.label+'</strong></div>'
-
+ return (r?tag(r,'warn'):'')+'<div class="schedule">'+(m.plan===2?(h.open?'利用時間':'次の利用枠'):'本日')+'　<strong>'+h.label+(h.label==='24時間'?'利用可':'')+'</strong></div>'
 }
 function memberHero(m){
- let l=current(d,1),blocked=!l&&reason(d,m,t)
- let label=l?'退室する':blocked?'利用条件を確認':'入室する'
- let action=btn('pass',icon(l?'LogOut':blocked?'Clock3':'QrCode')+label,'solid action')
- return '<section class="hero"><div class="identity"><div class="eyebrow">Membership</div><h2>'+name(1)+'<small>さん</small></h2><p>'+plan(m)+'　／　'+num(1)+'</p><div class="availability">'+passInfo(m)+'</div>'+action+'</div>'+(blocked?'':btn('pass',qr+'<span class="flex">'+icon('Maximize2')+'会員証を開く</span>','pass'))+'</section>'
+ const l=current(d,1),blocked=!l&&reason(d,m,t)
+ const action=btn('pass',icon(l?'LogOut':blocked?'Clock3':'QrCode')+(l?'退室する':blocked?'利用条件を確認':'入室する'),'solid action')
+ return '<section class="hero"><div class="identity"><h1>'+name(1)+'<small>さん</small></h1><p>'+plan(m)+'</p><div class="availability">'+passInfo(m)+'</div>'+action+'</div></section>'
 }
 function member(){
  let m=mem(1)
  if(page===0)return memberHero(m)+'<div class="grid">'+seats()+chart()+'</div>'+notes(2)
  if(page===1)return chart()+logPanel()
- if(page===2)return panel(row(title('CreditCard',plan(m)),tag(m.stop?'利用停止中':m.end<today()?'期限切れ':'契約中'))+[['会員番号',num(1)],['契約期間',term(m)],['利用期限',date(m.end)],['ロッカー',m.box?'No. '+m.box+'（月額550円）':'なし'],[m.box?'契約料金（ロッカー含む）':'契約料金',money(fee(m))]].map(([x,y])=>row(x,'<b>'+y+'</b>','line')).join('')+'<div class="metric">'+passInfo(m)+'</div>'+btn('change','プラン変更・更新を申請','outline'))+panel('<h2>支払い履歴</h2>'+payments(d.pays))
+ if(page===2)return panel(row('<h2>'+plan(m)+'</h2>',tag(m.stop?'利用停止中':m.end<today()?'期限切れ':'契約中'))+[['会員番号',num(1)],['契約期間',term(m)],['利用期限',date(m.end)],['ロッカー',m.box?'No. '+m.box+'（月額550円）':'なし'],[m.box?'契約料金（ロッカー含む）':'契約料金',money(fee(m))]].map(([x,y])=>row(x,'<b>'+y+'</b>','line')).join('')+(m.stop||m.end<today()?'':'<div class="metric">'+passInfo(m)+'</div>')+btn('change','プラン変更・更新を申請','outline'))+panel('<h2>支払い履歴</h2>'+payments(d.pays))
  if(page===3)return notes()
  return messages()
 }
-function messages(){return panel(row(title('MessageCircle',admin?'お問い合わせ・申請':'運営へのお問い合わせ'),admin?btn('note','お知らせを作成','solid'):btn('ask','新規メッセージ','solid'))+(admin?'<div class="filters">'+btn('allmail','すべて',!unanswered?'active':'')+btn('pending','未返信 '+d.msgs.filter(v=>!v.reply).length+'件',unanswered?'active':'')+'</div>':'')+(d.msgs.map((v,i)=>admin&&unanswered&&v.reply?'':'<div class="line"><small>'+date(v.date)+(admin?'　'+num(v.id)+'　'+name(v.id):'')+'</small><p style="white-space:pre-wrap">'+esc(v.body)+'</p>'+(v.reply?'<p style="white-space:pre-wrap">運営からの返信　'+esc(v.reply)+'</p>':admin?'<div class="flex stack">'+btn('edit'+v.id,'会員情報','outline')+btn('reply'+i,'返信する','solid')+'</div>':tag('返信待ち'))+'</div>').join('')||empty(admin&&unanswered?'未返信の連絡はありません':'メッセージはありません')))}
+function messages(){return panel(row(admin?'<h2>お問い合わせ・申請</h2>':'',admin?btn('note','お知らせを作成','solid'):btn('ask','新規メッセージ','solid'))+(admin?'<div class="filters">'+btn('allmail','すべて',!unanswered?'active':'')+btn('pending','未返信 '+d.msgs.filter(v=>!v.reply).length+'件',unanswered?'active':'')+'</div>':'')+(d.msgs.map((v,i)=>admin&&unanswered&&v.reply?'':'<div class="line"><small>'+date(v.date)+(admin?'　'+num(v.id)+'　'+name(v.id):'')+'</small><p style="white-space:pre-wrap">'+esc(v.body)+'</p>'+(v.reply?'<p style="white-space:pre-wrap">運営からの返信　'+esc(v.reply)+'</p>':admin?'<div class="flex stack">'+btn('edit'+v.id,'会員情報','outline')+btn('reply'+i,'返信する','solid')+'</div>':tag('返信待ち'))+'</div>').join('')||empty(admin&&unanswered?'未返信の連絡はありません':'メッセージはありません')))}
 function logPanel(){
  let logs=d.logs.filter(l=>!historyDate||day(l.at)===historyDate)
- return panel(row(title('History','入退室履歴'),'<div class="flex"><input aria-label="入室日" type="date" id="historyDate" value="'+esc(historyDate)+'">'+btn('clearDate','全期間','link')+'</div>','stack')+'<p><small>入室日で絞り込み　'+logs.length+'件</small></p>'+visitHistory(logs))
+ return panel(row('<h2>入退室履歴</h2>','<div class="flex"><input aria-label="入室日" type="date" id="historyDate" value="'+esc(historyDate)+'">'+(historyDate?btn('clearDate','解除','link'):'')+'</div>','stack')+''+visitHistory(logs))
 }
 function visitHistory(logs){return table((admin?'会員 ':'')+'入室日 入室 退室 滞在時間',logs.map(l=>[...(admin?[btn('edit'+l.id,memberLabel(l.id))]:[]),date(day(l.at)),hm(l.at),l.out?(day(l.out)!==day(l.at)?date(day(l.out)).slice(5)+' ':'')+hm(l.out):tag('在室中'),dur(min((l.out||t)-l.at))]))}
 function memberLabel(id){return name(id)+' <small>'+num(id)+'</small>'}
 function payments(list){return table((admin?'会員 ':'')+'入金日 金額',list.map(v=>[...(admin?[memberLabel(v.id)]:[]),date(v.date),money(v.amount)]))}
-function roster(){return table('会員名 入室 退室期限 滞在時間 操作',live(d).filter(l=>!onlyOver||l.until<=t).sort((a,b)=>a.until-b.until).map(l=>[btn('edit'+l.id,memberLabel(l.id)),(day(l.at)===today()?'':date(day(l.at)).slice(5)+' ')+hm(l.at),deadline(l),dur(min(t-l.at)),btn('out'+l.id,'退室処理')]))}
+function roster(limit=Infinity){return table('会員名 入室 退室期限 滞在時間 操作',live(d).filter(l=>!onlyOver||l.until<=t).sort((a,b)=>a.until-b.until||b.at-a.at).slice(0,limit).map(l=>[btn('edit'+l.id,memberLabel(l.id)),(day(l.at)===today()?'':date(day(l.at)).slice(5)+' ')+hm(l.at),deadline(l),dur(min(t-l.at)),btn('out'+l.id,'退室処理')]))}
 function stats(items){return '<div class="stats">'+items.map(([a,b],i)=>btn(['go1','go2','go6','go3'][i],'<span>'+a+icon('ArrowUpRight')+'</span><span class="big">'+b+'</span>','stat')).join('')+'</div>'}
 function directory(ms){
  const flags=[['all','全員'],['due','更新・期限切れ'],['live','在室中'],['stop','利用停止']]
  const norm=s=>s.normalize('NFKC').toLowerCase().replace(/\s/g,'')
  let list=ms.filter(m=>norm(num(m.id)+m.name).includes(norm(query))&&(filter==='all'||(filter==='due'&&!m.stop&&m.end<=day(t+7*DAY))||(filter==='live'&&current(d,m.id))||(filter==='stop'&&m.stop)))
- return '<div class="filters">'+flags.map(([k,v])=>btn('filter'+k,v,filter===k?'active':'')).join('')+'</div><p><small>'+list.length+'人 ／ '+ms.length+'人　名前を選ぶと契約を編集できます</small></p>'+table('会員名 プラン 利用期限 ロッカー 状態',list.sort((a,b)=>a.end.localeCompare(b.end)).map(m=>[btn('edit'+m.id,num(m.id)+'　'+name(m.id)),plan(m),date(m.end),m.box||'—',m.stop?tag('停止','gray'):m.end<today()?tag('期限切れ','warn'):current(d,m.id)?tag('在室中'):m.end<=day(t+7*DAY)?tag('更新予定','warn'):'有効']))
+ return '<div class="filters">'+flags.map(([k,v])=>btn('filter'+k,v,filter===k?'active':'')).join('')+'</div><p><small>'+list.length+'人 ／ '+ms.length+'人</small></p>'+table('会員名 プラン 利用期限 ロッカー 状態',list.sort((a,b)=>a.end.localeCompare(b.end)).map(m=>[btn('edit'+m.id,num(m.id)+'　'+name(m.id)),plan(m),date(m.end),m.box||'—',m.stop?tag('停止','gray'):m.end<today()?tag('期限切れ','warn'):current(d,m.id)?tag('在室中'):m.end<=day(t+7*DAY)?tag('更新予定','warn'):'有効']))
 }
 function staff(){
  let n=live(d).length,ms=d.members,paid=d.pays.filter(p=>p.date.slice(0,7)===today().slice(0,7)),sum=paid.reduce((s,p)=>s+p.amount,0),due=ms.filter(m=>m.end<=day(t+7*DAY)&&!m.stop),over=live(d).filter(l=>l.until<=t)
- if(!page)return stats([['登録会員',ms.length+' 人'],['在室中',n+' 人'],['推定空席',30-n+' 席'],['今月の入金',money(sum)]])+panel(title('CircleAlert','要確認')+[[2,'利用時間超過',over.length],[1,'期限切れ・残り7日以内',due.length],[4,'未返信の連絡',d.msgs.filter(v=>!v.reply).length]].map(([i,a,b])=>btn(i===1?'due':i===2?'over':'pending','<span style="flex:1">'+a+'</span>'+tag(b+' 件',b?'warn':'gray')+icon('ChevronRight'),'line')).join(''))+panel(row(title('DoorOpen','現在の在室者'),link('go2','入退室管理'))+roster())
+ if(!page){
+  let todo=[['over','利用時間超過',over.length],['due','更新・期限切れ',due.length],['pending','未返信',d.msgs.filter(v=>!v.reply).length]].filter(v=>v[2])
+  let alerts=todo.length?'<section class="todo">'+todo.map(([a,b,n])=>btn(a,'<span>'+b+'</span><b>'+n+'件</b>'+icon('ChevronRight'))).join('')+'</section>':''
+  return stats([['会員',ms.length+' 人'],['在室',n+' 人'],['空席',30-n+' 席'],['今月の入金',money(sum)]])+alerts+panel(row('<h2>在室者</h2>',link('go2',n>5?'すべて見る':'入退室管理'))+roster(5))
+ }
  if(page===1)return panel(row('<input id="search" type="search" value="'+esc(query)+'" style="width:56%" placeholder="名前・番号で検索">',btn('edit0','＋ 会員追加','solid'))+'<div id="directory">'+directory(ms)+'</div>')
- if(page===2)return panel(row(title('Users','在室 '+n+'人'),btn('entry','入室を記録','solid'))+'<div class="filters">'+btn('everyone','全在室者',onlyOver?'':'active')+btn('over','時間超過 '+over.length+'人',onlyOver?'active':'')+'</div>'+(onlyOver&&!over.length?empty('利用時間を超えた会員はいません'):roster()))+logPanel()
+ if(page===2)return panel(row(title('Users','在室 '+n+'人'),btn('entry','入室を記録','solid'))+(over.length||onlyOver?'<div class="filters">'+btn('everyone','全員',onlyOver?'':'active')+btn('over','時間超過 '+over.length+'人',onlyOver?'active':'')+'</div>':'')+(onlyOver&&!over.length?empty('利用時間を超えた会員はいません'):roster()))+logPanel()
  if(page===3)return panel(row(title('Wallet','今月の入金　'+money(sum)),btn('pay','入金を記録','solid'))+'<p>今月の入金記録なし（定期契約を含む）</p>'+ms.filter(m=>!paid.some(p=>p.id===m.id)).map(m=>btn('edit'+m.id,memberLabel(m.id),'line')).join(''))+panel('<h2>入金履歴</h2>'+payments(d.pays))
  if(page===4)return messages()+notes()
- if(page===5)return panel(row(title('Brush','清掃予定・実績'),btn('task','予定を追加','solid'))+(d.tasks.map((v,i)=>row('<span>'+date(v.date)+'　'+esc(v.title)+(v.done?'<br><small>完了 '+date(day(v.done))+' '+hm(v.done)+'</small>':'')+'</span>',btn('done'+i,v.done?'完了を取消':'完了にする','outline'),'line')).join('')||empty('清掃予定はありません')))
+ if(page===5)return panel(row('',btn('task','予定を追加','solid'))+(d.tasks.map((v,i)=>row('<span>'+date(v.date)+'　'+esc(v.title)+(v.done?'<br><small>完了 '+date(day(v.done))+' '+hm(v.done)+'</small>':'')+'</span>',btn('done'+i,v.done?'完了を取消':'完了にする','outline'),'line')).join('')||empty('清掃予定はありません')))
  return '<div class="grid">'+seats()+chart()+'</div>'+panel('<h2>直近7日間の利用状況</h2>'+table('日付 入室回数 延べ滞在 稼働率',Array.from({length:7},(_,i)=>{let a=start(t)-i*DAY,v=minutes(a,a+DAY);return [label(a),d.logs.filter(l=>start(l.at)===a).length,dur(v),Math.round(100*v*60000/Math.max(1,Math.min(t-a,DAY)*30))+'%']})))+panel('<h2>プラン別会員数</h2>'+plans.map((p,i)=>row(p,ms.filter(m=>m.plan===i).length+'人','line')).join(''))
 }
 
 function modal(title,html){
+ if(['お問い合わせ','お知らせ','新規会員','返信'].includes(title)&&html.includes('<form'))html='<small class="notice">個人情報は入力しないでください。</small>'+html
  dlg.innerHTML=row('<h2>'+title+'</h2>',btn('close',icon('X')+'<span class="sr">閉じる</span>'))+html+'<p class="err" role="alert"></p>'
  let p=dlg.querySelector('[name=plan]'),termField=dlg.querySelector('[name=term]')
  if(p&&termField){
@@ -393,7 +447,7 @@ document.onclick=async e=>{
  if(k==='close'){dlg.close();await refresh();return}
  if(k==='pass'){
  t=Date.now()+offset;let m=mem(1),l=current(d,1),r=reason(d,m,t)
- return modal(l?'退室の確認':r?'ご利用について':'入室の確認','<div class="center">'+(r&&!l?'<p>現在は入室できません。</p>':qr)+'<b>'+name(1)+'　'+num(1)+'</b><div class="metric">'+passInfo(m)+'</div><small>体験用の記録です。実際の扉は開きません。</small></div>'+(l?btn('exit','退室を記録する','solid'):r?btn(r==='満席'?'close':'go2',r==='満席'?'閉じる':'契約情報を見る','solid'):btn('enter','入室を記録する','solid')))
+ return modal(l?'退室の確認':r?'ご利用について':'入室の確認','<div class="center">'+(r&&!l?'<p>現在は入室できません。</p>':qr)+'<b>'+name(1)+'　'+num(1)+'</b><div class="metric">'+passInfo(m)+'</div><small>デモのため解錠されません。</small></div>'+(l?btn('exit','退室を記録する','solid'):r?btn(r==='満席'?'close':'go2',r==='満席'?'閉じる':'契約情報を見る','solid'):btn('enter','入室を記録する','solid')))
  }
  if(k==='read'){let v=d.notes[i];return modal('お知らせ','<p>'+date(v.date)+'</p><h3>'+esc(v.title)+'</h3><p>'+esc(v.body)+'</p>')}
  if(k==='edit')return edit(i)
